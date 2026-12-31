@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.25)
+project(tidy_inputs LANGUAGES CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CLANG_TIDY_USE_COLOR OFF)
+include("${TIDY_ROOT}/clang_tidy_functions.cmake")
+
+add_library(first OBJECT first.cpp)
+add_library(second OBJECT second.cpp)
+target_tidy_sources(first)
+target_tidy_sources(second)
