@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.25)
 project(tidy_jobs LANGUAGES CXX)
-include("${CMAKE_CURRENT_LIST_DIR}/../../clang_tidy_functions.cmake")
+
+# Embedding the helper in a C++ project must not enable the C toolchain.
+add_subdirectory("../.." helper EXCLUDE_FROM_ALL)
+get_property(languages GLOBAL PROPERTY ENABLED_LANGUAGES)
+if("C" IN_LIST languages)
+  message(FATAL_ERROR "The helper enabled C in a C++-only project")
+endif()
 
 # Run the fake tool in a separate process for each translation unit.
 set(CLANG_TIDY_EXE "${CMAKE_COMMAND}" "-DLOG=${CMAKE_BINARY_DIR}" -P "${CMAKE_CURRENT_LIST_DIR}/fake.cmake" --)

@@ -1,7 +1,12 @@
 cmake_minimum_required(VERSION 3.25)
-project(clang-tidy.cmake VERSION 1.2.1)
+project(
+  clang-tidy.cmake
+  VERSION 1.3.0
+  LANGUAGES NONE)
 
 if(CLANG_TIDY_CMAKE_INSTALL OR ${PROJECT_NAME}_BUILD_TESTS)
+  enable_language(CXX)
+
   # Let the packaging helper supply its own include guards and logging when available.
   include(FetchContent)
   FetchContent_Declare(

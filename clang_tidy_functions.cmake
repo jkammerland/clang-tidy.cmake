@@ -3,7 +3,7 @@ if(NOT COMMAND list_file_include_guard)
   include("${CMAKE_CURRENT_LIST_DIR}/project_include_guard.cmake")
   include("${CMAKE_CURRENT_LIST_DIR}/project_log.cmake")
 endif()
-list_file_include_guard(VERSION 1.2.1)
+list_file_include_guard(VERSION 1.3.0)
 
 option(ENABLE_CLANG_TIDY "Enable clang-tidy integration" ON)
 option(TIDY_USES_TERMINAL "Give clang-tidy exclusive terminal access" OFF)
