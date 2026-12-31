@@ -4,7 +4,23 @@ project(
   VERSION 1.0.0
   LANGUAGES CXX)
 
-find_package(clang-tidy.cmake CONFIG REQUIRED)
+if(TIDY_PREFIX)
+  find_package(
+    clang-tidy.cmake
+    ${TIDY_VERSION}
+    EXACT
+    CONFIG
+    REQUIRED
+    PATHS
+    "${TIDY_PREFIX}"
+    NO_DEFAULT_PATH)
+  get_property(functions_version GLOBAL PROPERTY clang_tidy_functions_cmake_INCLUDED)
+  if(NOT functions_version STREQUAL TIDY_VERSION)
+    message(FATAL_ERROR "Loaded clang-tidy functions ${functions_version}, expected ${TIDY_VERSION}")
+  endif()
+else()
+  find_package(clang-tidy.cmake CONFIG REQUIRED)
+endif()
 if(NOT EXISTS "${clang-tidy.cmake_DIR}/run_tidy.cmake")
   message(FATAL_ERROR "The installed package is missing the clang-tidy launcher")
 endif()
