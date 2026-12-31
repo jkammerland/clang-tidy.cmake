@@ -10,8 +10,8 @@ set(consumer "${CMAKE_CURRENT_BINARY_DIR}/consumer/build")
 add_test(NAME install_for_consumer COMMAND "${CMAKE_COMMAND}" --build "${CMAKE_BINARY_DIR}" --target install)
 set_tests_properties(install_for_consumer PROPERTIES FIXTURES_SETUP install_fixture)
 
-add_test(NAME consumer_test COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" -S "${CMAKE_CURRENT_SOURCE_DIR}/consumer" -B "${consumer}" "-DTIDY_PREFIX=${CMAKE_INSTALL_PREFIX}" "-DTIDY_VERSION=${PROJECT_VERSION}"
-                                    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON)
+add_test(NAME consumer_test COMMAND "${CMAKE_COMMAND}" --fresh -G "${CMAKE_GENERATOR}" -S "${CMAKE_CURRENT_SOURCE_DIR}/consumer" -B "${consumer}" "-DTIDY_PREFIX=${CMAKE_INSTALL_PREFIX}"
+                                    "-DTIDY_VERSION=${PROJECT_VERSION}" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON)
 set_tests_properties(consumer_test PROPERTIES FIXTURES_REQUIRED install_fixture)
 
 add_test(NAME consumer_build_test COMMAND "${CMAKE_COMMAND}" --build "${consumer}")
